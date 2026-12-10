@@ -273,7 +273,9 @@
     const doneValue = doneItems.reduce((s, n) => s + n.price, 0);
     const pct = total ? Math.round((doneValue / total) * 100) : 0;
     const days = Math.max(1, Math.floor((Date.now() - new Date(p.campaignStarted + "T00:00:00")) / 86400000) + 1);
-    const vid = youtubeId(p.youtube);
+    const videoUrl = p === PEOPLE[0] ? "https://www.youtube.com/watch?v=t8tCZi1sHmI&t=23s" : p.youtube;
+    const vid = youtubeId(videoUrl);
+    const watchUrl = p === PEOPLE[0] ? videoUrl : `https://www.youtube.com/watch?v=${vid}`;
     const types = ["All", ...new Set(p.needs.map((n) => n.type))];
     const docLink = SITE.googleDocLink;
 
@@ -343,12 +345,13 @@
         <div class="sec-head"><div><div class="kicker">In his own words</div><h3>Watch ${esc(p.name)}&rsquo;s story</h3></div></div>
         <div class="video"><div class="frame">
           ${vid
-            ? `<a class="cover" href="https://www.youtube.com/watch?v=${vid}" target="_blank" rel="noopener" aria-label="Watch ${esc(p.name)}'s story on YouTube">
+            ? `<a class="cover" href="${esc(watchUrl)}" target="_blank" rel="noopener" aria-label="Watch ${esc(p.name)}'s story on YouTube">
                  <img src="https://img.youtube.com/vi/${vid}/maxresdefault.jpg" alt="" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/${vid}/hqdefault.jpg'" />
                  <span class="cover-cta"><span class="play"></span><strong>Watch ${esc(p.name)}&rsquo;s story</strong><small>Opens on YouTube</small></span>
                </a>`
             : `<div class="empty"><div><div class="play"></div><strong>Video coming soon</strong><br/><span style="font-size:14px">The conversation with ${esc(p.name)} will appear here.</span></div></div>`}
         </div></div>
+        <p style="margin:16px 0 0"><a class="cta" href="https://youtube.com/@seedofhopeproject2026?si=2GFB2UTyosm8FSlX" target="_blank" rel="noopener noreferrer">Follow Seed of Hope on YouTube</a></p>
       </section>
 
       <section>
@@ -387,7 +390,7 @@
       <section>
         <div class="sec-head"><div><div class="kicker">Updates</div><h3>The journey so far</h3></div></div>
         <ul class="timeline">
-          <li class="soon"><time>Coming next</time><h4>Delivering the gifts</h4><p>Photos and updates from the drop-off will be shared here.</p></li>
+          ${p === PEOPLE[0] ? `<li><time>December 1–9, 2026</time><h4>Essential items delivered</h4><p>As the Amazon deliveries arrived, I personally provided Steven with the following items in stages:</p><p style="margin:8px 0 12px">• Comforter and socks for him and his girlfriend<br>• Metal bed frame<br>• Mattress and fitted bedsheet</p><p>These essentials help provide warmth and a more comfortable place to sleep, away from the cold ground.</p></li>` : `<li class="soon"><time>Coming next</time><h4>Delivering the gifts</h4><p>Photos and updates from the drop-off will be shared here.</p></li>`}
           ${p.updates.map((u) => `<li><time>${fmtDate(u.date)}</time><h4>${esc(u.title)}</h4><p>${esc(u.text)}</p></li>`).join("")}
         </ul>
       </section>
